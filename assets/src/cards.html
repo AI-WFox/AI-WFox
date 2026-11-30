@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>profile images</title>
+<!-- Source for assets/*.png. Rendered by render.js.
+     URL params: theme=light|dark, kind=banner|stats|card|repo, id=<project id> -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap">
+<style>
+:root{
+  --bg:#f5f6f7;--surface:#ffffff;--ink:#16191d;--muted:#5d6670;--line:#dde1e5;--soft:#eef0f3;
+  --accent:#1f6f8b;--ok:#2d7a4e;--review:#a06400;--bad:#b42d24;--fox:#d0612a;
+  --ok-bg:#e5f2ea;--review-bg:#fbefd9;--bad-bg:#f9e3e1;
+}
+:root[data-theme="dark"]{
+  --bg:#0d1013;--surface:#161a1e;--ink:#e7eaed;--muted:#9aa4ae;--line:#283037;--soft:#1f2429;
+  --accent:#62b6d4;--ok:#5fc489;--review:#e6ab45;--bad:#f07b70;--fox:#f0905c;
+  --ok-bg:#183223;--review-bg:#3a2c12;--bad-bg:#3d1c19;
+}
+*{box-sizing:border-box;margin:0}
+html,body{background:var(--bg)}
+body{color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;width:var(--w);height:var(--h);overflow:hidden;position:relative}
+.grid{position:absolute;inset:0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);
+  background-size:32px 32px;opacity:.45;mask-image:radial-gradient(ellipse at 78% 50%,#000 0%,transparent 72%)}
+.mono{font-family:"JetBrains Mono",monospace}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font:500 13px "JetBrains Mono",monospace;padding:5px 10px;border:1px solid var(--line);border-radius:99px;background:var(--surface);color:var(--muted);white-space:nowrap}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.06)}
+.k{font:500 12px "JetBrains Mono",monospace;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+
+/* banner */
+.banner{position:relative;height:100%;display:grid;grid-template-columns:1.12fr 1fr;align-items:center;gap:44px;padding:0 56px}
+.brand{display:flex;align-items:center;gap:18px}
+.fox{width:62px;height:62px;flex:none}
+.name{font:700 54px/1 "Space Grotesk",sans-serif;letter-spacing:-.03em}
+.handle{font:500 15px "JetBrains Mono",monospace;color:var(--muted);margin-top:8px}
+.handle b{color:var(--accent);font-weight:500}
+.tagline{font:500 25px/1.28 "Space Grotesk",sans-serif;margin-top:24px;max-width:21em;letter-spacing:-.01em}
+.tagline em{font-style:normal;color:var(--accent)}
+.banner .chips{margin-top:22px}
+.loop{padding:18px 20px 16px}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}
+.step{border:1px solid var(--line);border-radius:10px;padding:10px 10px 9px;background:var(--bg);position:relative}
+.step b{display:block;font:600 14px Inter,sans-serif}
+.step span{display:block;margin-top:4px;font:500 11.5px/1.4 "JetBrains Mono",monospace;color:var(--muted)}
+.step i{position:absolute;top:10px;right:10px;width:8px;height:8px;border-radius:50%}
+.term{margin-top:12px;font:500 12.5px/1.6 "JetBrains Mono",monospace;color:var(--muted);border-top:1px dashed var(--line);padding-top:10px}
+.term .p{color:var(--accent)} .term .ok{color:var(--ok)} .term .bad{color:var(--bad)} .term .rv{color:var(--review)}
+
+/* stats strip */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;padding:18px;height:100%}
+.tile{padding:18px 20px}
+.tile .v{font:700 38px/1.05 "Space Grotesk",sans-serif;letter-spacing:-.02em;margin-top:10px}
+.tile .v small{font-size:20px;color:var(--muted);font-weight:500}
+.tile p{font:400 14px/1.4 Inter,sans-serif;color:var(--muted);margin-top:8px}
+.bar{height:6px;border-radius:3px;background:var(--soft);margin-top:12px;overflow:hidden;display:flex}
+
+/* project card */
+.card{position:absolute;inset:14px;display:grid;grid-template-rows:auto 1fr;padding:22px 24px 0;overflow:hidden}
+.card .top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
+.card h1{font:700 27px/1.1 "JetBrains Mono",monospace;letter-spacing:-.03em}
+.card h1 .dim{color:var(--accent)}
+.card .what{font:400 15.5px/1.42 Inter,sans-serif;color:var(--muted);margin-top:8px;max-width:30em}
+.card .chips{margin-top:12px}
+.card .chip{font-size:12px;padding:3px 9px}
+.badge{font:600 12px Inter,sans-serif;padding:2px 10px;border-radius:99px;border:1px solid currentColor;white-space:nowrap}
+.viz{margin-top:16px;border:1px solid var(--line);border-bottom:0;border-radius:10px 10px 0 0;overflow:hidden;background:var(--bg);position:relative}
+.viz img{display:block;width:100%;height:100%;object-fit:cover;object-position:top left}
+.viz svg{display:block;width:100%;height:100%}
+
+/* repo banner: card content, wide */
+.repo{position:relative;height:100%;display:grid;grid-template-columns:1fr 1.02fr;gap:44px;align-items:center;padding:0 56px}
+.repo h1{font:700 52px/1 "JetBrains Mono",monospace;letter-spacing:-.03em}
+.repo h1 .dim{color:var(--accent)}
+.repo .what{font:500 24px/1.3 "Space Grotesk",sans-serif;margin-top:20px;max-width:20em}
+.repo .chips{margin-top:20px}
+.repo .viz{margin:0;height:272px;border:1px solid var(--line);border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.07)}
+.by{position:absolute;left:56px;bottom:26px;font:500 13px "JetBrains Mono",monospace;color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="grid"></div>
+<div id="root" style="height:100%"></div>
+<script>
+const q = new URLSearchParams(location.search);
+const theme = q.get('theme') || 'light', kind = q.get('kind') || 'banner', id = q.get('id');
+document.documentElement.dataset.theme = theme;
+const dark = theme === 'dark';
+const SIZE = {banner:[1280,360], stats:[1280,190], card:[640,360], repo:[1280,360]}[kind];
+document.documentElement.style.setProperty('--w', SIZE[0]+'px');
+document.documentElement.style.setProperty('--h', SIZE[1]+'px');
+const cssv = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+
+const FOX = `<svg class="fox" viewBox="0 0 64 64" aria-hidden="true">
+  <rect width="64" height="64" rx="15" fill="var(--accent)"/>
+  <path d="M12 14 L25 24 L39 24 L52 14 L50 34 L32 52 L14 34 Z" fill="#fff"/>
+  <path d="M12 14 L25 24 L20 31 Z M52 14 L39 24 L44 31 Z" fill="var(--fox)"/>
+  <circle cx="25" cy="34" r="2.6" fill="#16191d"/><circle cx="39" cy="34" r="2.6" fill="#16191d"/>
+  <path d="M29 43 L35 43 L32 46.5 Z" fill="#16191d"/></svg>`;
+
+// Small deterministic drawings for projects without a screenshot.
+function earPlot(){
+  const W=600,H=200,n=300; let d='';
+  for(let i=0;i<=n;i++){const t=i/n;let v=.30+.015*Math.sin(t*60)+.01*Math.sin(t*23);
+    if(Math.abs(t-.22)<.012||Math.abs(t-.47)<.012) v=.12;      // blinks
+    if(t>.66&&t<.86) v=.09+.008*Math.sin(t*90);               // eyes stay closed
+    d+=(i?'L':'M')+(t*W).toFixed(1)+' '+(H-v*520+10).toFixed(1)+' ';}
+  const thr=H-.15*520+10;
+  return `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none">
+   <rect x="${.66*W}" y="0" width="${.2*W}" height="${H}" fill="var(--bad)" opacity=".13"/>
+   <line x1="0" x2="${W}" y1="${thr}" y2="${thr}" stroke="var(--review)" stroke-dasharray="5 4"/>
+   <text x="8" y="${thr-6}" font-family="JetBrains Mono" font-size="12" fill="var(--review)">EAR threshold 0.15</text>
+   <text x="${.67*W}" y="22" font-family="JetBrains Mono" font-size="12" fill="var(--bad)">alert: eyes closed 0.7 s</text>
+   <text x="${.17*W}" y="${H-8}" font-family="JetBrains Mono" font-size="11" fill="var(--muted)">blink</text>
+   <text x="${.42*W}" y="${H-8}" font-family="JetBrains Mono" font-size="11" fill="var(--muted)">blink</text>
+   <path d="${d}" fill="none" stroke="var(--accent)" stroke-width="2"/></svg>`;
+}
+function scatter(){
+  const W=600,H=200; let s=`<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid slice">`;
+  const C=[[150,80,'var(--accent)'],[330,130,'var(--ok)'],[480,70,'var(--review)']];
+  let r=7; const rnd=()=>{r=(r*16807)%2147483647;return r/2147483647;};
+  C.forEach(([cx,cy,c])=>{for(let i=0;i<16;i++){const a=rnd()*6.28,d=rnd()*46;
+    s+=`<circle cx="${(cx+Math.cos(a)*d*1.4).toFixed(1)}" cy="${(cy+Math.sin(a)*d*.8).toFixed(1)}" r="5" fill="${c}" opacity=".75"/>`;}});
+  s+=`<circle cx="318" cy="118" r="9" fill="none" stroke="var(--ink)" stroke-width="2"/>
+      <line x1="318" y1="118" x2="282" y2="140" stroke="var(--ink)" stroke-dasharray="3 3"/>
+      <line x1="318" y1="118" x2="350" y2="104" stroke="var(--ink)" stroke-dasharray="3 3"/>
+      <text x="334" y="186" font-family="JetBrains Mono" font-size="12" fill="var(--muted)">you · nearest study partners by cosine similarity</text>`;
+  return s+'</svg>';
+}
+const img = src => `<img src="${src}">`;
+const P = {
+  trajlint:{name:'traj<span class="dim">lint</span>', what:'Finds broken episodes in robot-learning datasets before you train on them.',
+    chips:['Python','LeRobot','Hugging Face Hub','CI'], badge:['open source','ok'], viz:()=>img(`thumbs/board-${theme}.png`)},
+  'ai-invoice-extractor':{name:'ai-invoice-<span class="dim">extractor</span>', what:'Invoices and phone scans to structured data, with rule checks, a review queue and a silent-error eval.',
+    chips:['Claude API','Pydantic','Streamlit'], badge:['document AI','review'], viz:()=>img('thumbs/invoice.png')},
+  'remotectrl-public':{name:'remote<span class="dim">ctrl</span>', what:'Consent-first LAN remote control: web dashboard, FastAPI gateway, Windows desktop agent.',
+    chips:['FastAPI','WebSocket','React','Tauri 2'], badge:['live demo','ok'], viz:()=>img('thumbs/remotectrl.png')},
+  KHKT:{name:'KHKT <span class="dim">waste sorter</span>', what:'Camera-based 7-class waste classifier driving an ESP32 sorting bin. Science fair, 2023.',
+    chips:['PyTorch','VGG16','OpenCV','ESP32'], badge:['hardware','review'], viz:()=>img('thumbs/khkt.jpg')},
+  'Sleepiness-Detection':{name:'drowsiness-<span class="dim">detect</span>', what:'Real-time drowsiness alert from facial landmarks and the eye aspect ratio.',
+    chips:['OpenCV','dlib','real-time'], badge:['computer vision','review'], viz:earPlot},
+  'AI-Student-Matching':{name:'student-<span class="dim">matching</span>', what:'Study-partner matching: hard filters on subjects and time, then sentence-embedding similarity.',
+    chips:['Sentence-Transformers','scikit-learn','Streamlit'], badge:['NLP','review'], viz:scatter},
+};
+const root = document.getElementById('root');
+
+if (kind === 'banner') {
+  root.innerHTML = `<div class="banner"><div>
+    <div class="brand">${FOX}<div><div class="name">Tam Pham</div><div class="handle"><b>@AI-WFox</b> · White Fox · IT student @ HCMUS</div></div></div>
+    <p class="tagline">I build and evaluate ML systems, <em>from research question to working software.</em></p>
+    <div class="chips"><span class="chip">machine learning</span><span class="chip">data quality</span><span class="chip">evaluation</span><span class="chip">open source</span></div>
+  </div>
+  <div class="panel loop"><div class="k">how I work</div>
+    <div class="steps">
+      <div class="step"><i style="background:var(--accent)"></i><b>Ask</b><span>what could be silently wrong?</span></div>
+      <div class="step"><i style="background:var(--review)"></i><b>Measure</b><span>audit real data at scale</span></div>
+      <div class="step"><i style="background:var(--ok)"></i><b>Build</b><span>tested, shipped tools</span></div>
+      <div class="step"><i style="background:var(--fox)"></i><b>Prove</b><span>controlled experiments</span></div>
+    </div>
+    <div class="term"><span class="p">$</span> trajlint check lerobot/svla_so100_stacking<br>
+      56 episodes &nbsp;<span class="ok">● 51 clean</span> &nbsp;<span class="rv">● 1 needs a look</span> &nbsp;<span class="bad">● 4 broken</span></div>
+  </div></div>`;
+} else if (kind === 'stats') {
+  const ok = cssv('--ok'), rv = cssv('--review'), bad = cssv('--bad');
+  root.innerHTML = `<div class="stats">
+   <div class="panel tile"><div class="k">episodes checked</div><div class="v">127,678</div><p>across 256 public LeRobot datasets on the health board</p></div>
+   <div class="panel tile"><div class="k">datasets with broken episodes</div><div class="v">11 <small>of 256</small></div><p>bad merges, dead recordings, frozen sensors</p></div>
+   <div class="panel tile"><div class="k">PushT success, 3 seeds</div><div class="v">28.3% <small>→</small> 35.3%</div><p>corrupted vs. filtered training data (p ≈ 0.07, a trend)</p></div>
+   <div class="panel tile"><div class="k">checks</div><div class="v">20</div><p>states, actions, timestamps and video, thresholds per dataset</p></div>
+  </div>`;
+} else {
+  const p = P[id], col = cssv('--' + p.badge[1]);
+  const body = `<div class="chips">${p.chips.map(c => `<span class="chip">${c}</span>`).join('')}</div>`;
+  if (kind === 'card') {
+    root.innerHTML = `<div class="panel card"><div><div class="top"><h1>${p.name}</h1><span class="badge" style="color:${col}">${p.badge[0]}</span></div>
+      <p class="what">${p.what}</p>${body}</div><div class="viz">${p.viz()}</div></div>`;
+  } else {
+    root.innerHTML = `<div class="repo"><div><h1>${p.name}</h1><p class="what">${p.what}</p>${body}</div>
+      <div class="viz">${p.viz()}</div></div><div class="by">github.com/AI-WFox/${id}</div>`;
+  }
+}
+</script>
+</body>
+</html>
