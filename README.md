@@ -1,7 +1,7 @@
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.png">
-    <img alt="Tam Pham (White Fox): I build and evaluate ML systems, from research question to working software" src="assets/banner-light.png" width="100%">
+    <img alt="Tam K. Pham (White Fox): I build and evaluate ML systems, from research question to working software" src="assets/banner-light.png" width="100%">
   </picture>
 </p>
 
