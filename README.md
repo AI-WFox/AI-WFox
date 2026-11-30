@@ -8,7 +8,7 @@
 <p align="center">
   <a href="https://orcid.org/0009-0003-0615-0261"><img alt="ORCID" src="https://img.shields.io/badge/ORCID-0009--0003--0615--0261-a6ce39?logo=orcid&logoColor=white"></a>
   <a href="https://www.linkedin.com/in/ktam-pham"><img alt="LinkedIn" src="https://img.shields.io/badge/LinkedIn-ktam--pham-0a66c2"></a>
-  <img alt="HCMUS" src="https://img.shields.io/badge/HCMUS-Information%20Technology-5d6670">
+  <a href="https://www.hcmus.edu.vn/"><img alt="HCMUS" src="https://img.shields.io/badge/HCMUS-Information%20Technology-5d6670"></a>
 </p>
 
 Second-year IT student at **University of Science, VNU-HCM (HCMUS)**. I take technical problems from the research question to working software, and I keep coming back to one question: *how do we know a model or a dataset is silently wrong before anyone relies on it?*
