@@ -127,6 +127,29 @@ function scatter(){
       <text x="300" y="186" font-family="JetBrains Mono" font-size="12" fill="var(--muted)">you → nearest partners (cosine)</text>`;
   return s+'</svg>';
 }
+function sorter(){
+  const W=600,H=200, cls=['cardboard','e-waste','glass','medical','metal','paper','plastic'];
+  const box=(x,y,w,h,label,sub,c)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="8" fill="var(--surface)" stroke="${c||'var(--line)'}" stroke-width="1.5"/>
+    <text x="${x+w/2}" y="${y+h/2-3}" text-anchor="middle" font-family="Inter" font-weight="600" font-size="13" fill="var(--ink)">${label}</text>
+    <text x="${x+w/2}" y="${y+h/2+13}" text-anchor="middle" font-family="JetBrains Mono" font-size="10.5" fill="var(--muted)">${sub}</text>`;
+  const arrow=(x1,x2,y)=>`<line x1="${x1}" y1="${y}" x2="${x2-6}" y2="${y}" stroke="var(--muted)" stroke-width="1.5"/><path d="M${x2-7} ${y-4} L${x2} ${y} L${x2-7} ${y+4} Z" fill="var(--muted)"/>`;
+  let s=`<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid meet">`;
+  const y=22,h=50;
+  s+=box(18,y,110,h,'camera','webcam frame');
+  s+=arrow(128,160,y+h/2);
+  s+=box(160,y,130,h,'VGG16','7-class softmax','var(--accent)');
+  s+=arrow(290,322,y+h/2);
+  s+=box(322,y,120,h,'hold 5 s','same label','var(--review)');
+  s+=arrow(442,474,y+h/2);
+  s+=box(474,y,108,h,'ESP32','relay control','var(--ok)');
+  // bins
+  const bw=74,gap=7,x0=(W-(bw*7+gap*6))/2,by=118;
+  s+=`<path d="M528 ${y+h} L528 ${by-22} L${x0+bw*1+gap*1+bw/2} ${by-22} L${x0+bw*1+gap*1+bw/2} ${by-4}" fill="none" stroke="var(--ok)" stroke-width="1.5" stroke-dasharray="4 3"/>`;
+  cls.forEach((c,i)=>{const x=x0+i*(bw+gap),on=i===1;
+    s+=`<path d="M${x} ${by} L${x+bw} ${by} L${x+bw-6} ${by+58} L${x+6} ${by+58} Z" fill="${on?'var(--ok-bg)':'var(--soft)'}" stroke="${on?'var(--ok)':'var(--line)'}" stroke-width="1.5"/>
+       <text x="${x+bw/2}" y="${by+33}" text-anchor="middle" font-family="JetBrains Mono" font-size="10.5" fill="${on?'var(--ok)':'var(--muted)'}">${c}</text>`;});
+  return s+'</svg>';
+}
 const img = src => `<img src="${src}">`;
 const P = {
   trajlint:{name:'traj<span class="dim">lint</span>', what:'Finds broken episodes in robot-learning datasets before you train on them.',
@@ -135,11 +158,11 @@ const P = {
     chips:['Claude API','Pydantic','Streamlit'], badge:['document AI','review'], viz:()=>img('thumbs/invoice.png')},
   'remotectrl-public':{name:'remote<span class="dim">ctrl</span>', what:'Consent-first LAN remote control: web dashboard, FastAPI gateway, Windows desktop agent.',
     chips:['FastAPI','WebSocket','React','Tauri 2'], badge:['live demo','ok'], viz:()=>img('thumbs/remotectrl.png')},
-  KHKT:{name:'KHKT <span class="dim">waste sorter</span>', what:'Camera-based 7-class waste classifier driving an ESP32 sorting bin. Science fair, 2023.',
-    chips:['PyTorch','VGG16','OpenCV','ESP32'], badge:['hardware','review'], viz:()=>img('thumbs/khkt.jpg')},
-  'Sleepiness-Detection':{name:'drowsiness-<span class="dim">detect</span>', what:'Real-time drowsiness alert from facial landmarks and the eye aspect ratio.',
+  'waste-sorter':{name:'waste-<span class="dim">sorter</span>', what:'Camera-based 7-class waste classifier driving an ESP32 sorting bin. Science fair, 2023.',
+    chips:['PyTorch','VGG16','OpenCV','ESP32'], badge:['hardware','review'], viz:sorter},
+  'drowsiness-detection':{name:'drowsiness-<span class="dim">detection</span>', what:'Real-time drowsiness alert from facial landmarks and the eye aspect ratio.',
     chips:['OpenCV','dlib','real-time'], badge:['computer vision','review'], viz:earPlot},
-  'AI-Student-Matching':{name:'student-<span class="dim">matching</span>', what:'Study-partner matching: hard filters on subjects and time, then sentence-embedding similarity.',
+  'student-matching':{name:'student-<span class="dim">matching</span>', what:'Study-partner matching: hard filters on subjects and time, then sentence-embedding similarity.',
     chips:['Sentence-Transformers','scikit-learn','Streamlit'], badge:['NLP','review'], viz:scatter},
 };
 const root = document.getElementById('root');

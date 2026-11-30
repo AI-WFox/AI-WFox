@@ -81,11 +81,11 @@ Evaluation methodology for cost-aware routing between models.
 </tr>
 <tr>
 <td><a href="https://github.com/AI-WFox/remotectrl-public"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-remotectrl-public-dark.png"><img alt="remotectrl: consent-first LAN remote-control platform" src="assets/card-remotectrl-public-light.png" width="100%"></picture></a></td>
-<td><a href="https://github.com/AI-WFox/KHKT"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-KHKT-dark.png"><img alt="KHKT: camera-based waste sorting bin" src="assets/card-KHKT-light.png" width="100%"></picture></a></td>
+<td><a href="https://github.com/AI-WFox/waste-sorter"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-waste-sorter-dark.png"><img alt="waste-sorter: camera-based waste sorting bin" src="assets/card-waste-sorter-light.png" width="100%"></picture></a></td>
 </tr>
 <tr>
-<td><a href="https://github.com/AI-WFox/Sleepiness-Detection"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-Sleepiness-Detection-dark.png"><img alt="Drowsiness detection from facial landmarks" src="assets/card-Sleepiness-Detection-light.png" width="100%"></picture></a></td>
-<td><a href="https://github.com/AI-WFox/AI-Student-Matching"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-AI-Student-Matching-dark.png"><img alt="Student matching with sentence embeddings" src="assets/card-AI-Student-Matching-light.png" width="100%"></picture></a></td>
+<td><a href="https://github.com/AI-WFox/drowsiness-detection"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-drowsiness-detection-dark.png"><img alt="Drowsiness detection from facial landmarks" src="assets/card-drowsiness-detection-light.png" width="100%"></picture></a></td>
+<td><a href="https://github.com/AI-WFox/student-matching"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-student-matching-dark.png"><img alt="Student matching with sentence embeddings" src="assets/card-student-matching-light.png" width="100%"></picture></a></td>
 </tr>
 </table>
 
