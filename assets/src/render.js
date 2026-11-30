@@ -1,7 +1,5 @@
 // Render assets/*.png from cards.html. Needs Node + Playwright. Run from the repo root:
 //   node assets/src/render.js
-// Card thumbnails are read from assets/src/thumbs/ (copies of screenshots from each project's repo,
-// not committed): invoice.png, remotectrl.png, khkt.jpg, board-light.png, board-dark.png.
 const path = require('path');
 const { chromium } = require('playwright');
 const src = 'file://' + path.join(__dirname, 'cards.html');

@@ -151,14 +151,64 @@ function sorter(){
        <text x="${x+bw/2}" y="${by+33}" text-anchor="middle" font-family="JetBrains Mono" font-size="10.5" fill="${on?'var(--ok)':'var(--muted)'}">${c}</text>`;});
   return s+'</svg>';
 }
+
+const T=(x,y,s,o={})=>`<text x="${x}" y="${y}" font-family="${o.f||'JetBrains Mono'}" font-size="${o.s||11}" font-weight="${o.w||500}" fill="${o.c||'var(--muted)'}" text-anchor="${o.a||'start'}">${s}</text>`;
+const R=(x,y,w,h,o={})=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${o.r??8}" fill="${o.f||'var(--surface)'}" stroke="${o.s||'var(--line)'}" stroke-width="${o.sw||1.5}" ${o.d?'stroke-dasharray="'+o.d+'"':''}/>`;
+const A=(x1,y1,x2,y2,c='var(--muted)',d='')=>{const a=Math.atan2(y2-y1,x2-x1),hx=x2-7*Math.cos(a),hy=y2-7*Math.sin(a);
+  return `<line x1="${x1}" y1="${y1}" x2="${hx}" y2="${hy}" stroke="${c}" stroke-width="1.5" ${d?'stroke-dasharray="'+d+'"':''}/><path d="M${x2} ${y2} L${hx-4*Math.sin(a)} ${hy+4*Math.cos(a)} L${hx+4*Math.sin(a)} ${hy-4*Math.cos(a)} Z" fill="${c}"/>`;};
+function trajViz(){
+  const W=600,H=200; let s=`<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid meet">`;
+  const rows=[['ep 37','likely broken','bad','dead',[.1,.9]],['ep 12','needs a look','review','frozen',[.42,.62]],['ep 05','clean','ok','',null]];
+  rows.forEach(([ep,lab,k,kind,f],r)=>{const y0=14+r*62,h=50,x0=70,w=420;
+    s+=T(8,y0+22,ep,{c:'var(--ink)',s:12})+T(8,y0+38,kind||'ok',{s:10});
+    if(f) s+=`<rect x="${x0+f[0]*w}" y="${y0}" width="${(f[1]-f[0])*w}" height="${h}" fill="var(--${k})" opacity=".14"/>`;
+    for(let j=0;j<3;j++){let d='';for(let i=0;i<=120;i++){let t=i/120,ti=t;
+      if(f&&kind==='frozen'&&t>f[0]&&t<f[1])ti=f[0]; if(f&&kind==='dead'&&t>f[0]&&t<f[1])ti=f[0];
+      const v=.5+.28*Math.sin((1.3+j*.5+r)*ti*6.28+j*1.7+r)+.1*Math.sin((3.1+j)*ti*6.28+j);
+      d+=(i?'L':'M')+(x0+t*w).toFixed(1)+' '+(y0+h-v*h).toFixed(1)+' ';}
+      s+=`<path d="${d}" fill="none" stroke="var(--accent)" stroke-width="1.5" opacity="${.4+j*.25}"/>`;}
+    s+=`<rect x="502" y="${y0+15}" width="94" height="20" rx="10" fill="var(--${k}-bg)" stroke="var(--${k})"/>`+T(549,y0+29,lab,{a:'middle',s:10.5,c:`var(--${k})`,f:'Inter',w:600});});
+  return s+'</svg>';
+}
+function invoiceViz(){
+  const W=600,H=200; let s=`<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid meet">`;
+  // document
+  s+=R(16,12,150,178,{r:6})+T(28,32,'INVOICE',{c:'var(--ink)',w:700,s:12});
+  [44,54].forEach(y=>s+=`<rect x="28" y="${y}" width="${y==44?90:70}" height="5" rx="2" fill="var(--soft)"/>`);
+  for(let i=0;i<5;i++) s+=`<rect x="28" y="${74+i*14}" width="80" height="5" rx="2" fill="var(--soft)"/><rect x="124" y="${74+i*14}" width="30" height="5" rx="2" fill="var(--soft)"/>`;
+  s+=`<rect x="100" y="150" width="56" height="26" rx="4" fill="var(--bad-bg)" stroke="var(--bad)"/>`+T(128,167,'total',{a:'middle',s:10,c:'var(--bad)'});
+  s+=A(172,100,206,100,'var(--accent)')+T(189,92,'LLM',{a:'middle',s:10,c:'var(--accent)'});
+  // fields
+  const F=[['vendor','Kessler GmbH','ok'],['date','2026-01-21','ok'],['line items','6 rows ✓ qty×price','ok'],['subtotal + tax','3210.62','ok'],['total','3260.62 ≠ 3210.62','bad']];
+  s+=R(212,12,206,178,{r:8});
+  F.forEach(([k,v,st],i)=>{const y=34+i*33; s+=T(224,y,k,{s:10})+T(224,y+14,v,{c:st=='bad'?'var(--bad)':'var(--ink)',s:11.5});
+    s+=`<circle cx="402" cy="${y+4}" r="6" fill="var(--${st}-bg)" stroke="var(--${st})"/>`;});
+  s+=A(424,70,470,48,'var(--ok)')+A(424,140,470,152,'var(--bad)');
+  s+=R(474,26,118,40,{s:'var(--ok)',f:'var(--ok-bg)'})+T(533,44,'auto-approved',{a:'middle',s:10.5,c:'var(--ok)'})+T(533,58,'11 docs',{a:'middle',s:10});
+  s+=R(474,132,118,40,{s:'var(--review)',f:'var(--review-bg)'})+T(533,150,'review queue',{a:'middle',s:10.5,c:'var(--review)'})+T(533,164,'1 doc',{a:'middle',s:10});
+  return s+'</svg>';
+}
+function remoteViz(){
+  const W=600,H=200; let s=`<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid meet">`;
+  const box=(x,y,w,h,t1,t2,c)=>R(x,y,w,h,{s:c||'var(--line)'})+T(x+w/2,y+h/2-2,t1,{a:'middle',f:'Inter',w:600,s:13,c:'var(--ink)'})+T(x+w/2,y+h/2+14,t2,{a:'middle',s:10});
+  s+=box(14,70,128,56,'Web dashboard','React + Vite','var(--accent)');
+  s+=A(142,92,214,92,'var(--muted)')+A(214,106,142,106,'var(--muted)')+T(178,84,'REST',{a:'middle',s:10})+T(178,122,'WebSocket',{a:'middle',s:10});
+  s+=box(214,64,150,68,'Gateway','FastAPI · SQLite','var(--review)');
+  s+=T(289,150,'audit log · tokens',{a:'middle',s:10});
+  [[24,'Design Lab','ok','online'],[110,'QA Laptop','muted','offline']].forEach(([y,n,c,st],i)=>{
+    s+=A(436,y+30,364,i?110:86,'var(--muted)','4 3');
+    s+=R(436,y,150,66,{s:`var(--${c})`})+T(448,y+20,'Windows agent',{s:10})+T(448,y+38,n,{f:'Inter',w:600,s:13,c:'var(--ink)'})+`<circle cx="572" cy="${y+16}" r="4" fill="var(--${c})"/>`+T(448,y+55,i?'offline':'consent: allowed ✓',{s:10,c:i?'var(--muted)':'var(--ok)'});});
+  s+=T(400,190,'agents dial out, user approves each action',{a:'middle',s:10});
+  return s+'</svg>';
+}
 const img = (src, ui) => `<img src="${src}"${ui ? ' class="ui"' : ''}>`;
 const P = {
   trajlint:{name:'traj<span class="dim">lint</span>', what:'Finds broken episodes in robot-learning datasets before you train on them.',
-    chips:['Python','LeRobot','Hugging Face Hub','CI'], badge:['open source','ok'], viz:()=>img(`thumbs/board-${theme}.png`)},
+    chips:['Python','LeRobot','Hugging Face Hub','CI'], badge:['open source','ok'], viz:trajViz},
   'ai-invoice-extractor':{name:'ai-invoice-<span class="dim">extractor</span>', what:'Invoices and phone scans to structured data, with rule checks, a review queue and a silent-error eval.',
-    chips:['Claude API','Pydantic','Streamlit'], badge:['document AI','review'], viz:()=>img('thumbs/invoice.png',1)},
+    chips:['Claude API','Pydantic','Streamlit'], badge:['document AI','review'], viz:invoiceViz},
   'remotectrl-public':{name:'remote<span class="dim">ctrl</span>', what:'Consent-first LAN remote control: web dashboard, FastAPI gateway, Windows desktop agent.',
-    chips:['FastAPI','WebSocket','React','Tauri 2'], badge:['live demo','ok'], viz:()=>img('thumbs/remotectrl.png',1)},
+    chips:['FastAPI','WebSocket','React','Tauri 2'], badge:['live demo','ok'], viz:remoteViz},
   'waste-sorter':{name:'waste-<span class="dim">sorter</span>', what:'Camera-based 7-class waste classifier driving an ESP32 sorting bin. Science fair, 2023.',
     chips:['PyTorch','VGG16','OpenCV','ESP32'], badge:['hardware','review'], viz:sorter},
   'drowsiness-detection':{name:'drowsiness-<span class="dim">detection</span>', what:'Real-time drowsiness alert from facial landmarks and the eye aspect ratio.',
