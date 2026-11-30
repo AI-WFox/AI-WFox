@@ -40,12 +40,10 @@ body{color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;width:var(--w);he
 .banner .chips{margin-top:22px}
 .loop{padding:18px 20px 16px}
 .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}
-.step{border:1px solid var(--line);border-radius:10px;padding:10px 10px 9px;background:var(--bg);position:relative}
-.step b{display:block;font:600 14px Inter,sans-serif}
-.step span{display:block;margin-top:4px;font:500 11.5px/1.4 "JetBrains Mono",monospace;color:var(--muted)}
+.step{border:1px solid var(--line);border-radius:10px;padding:14px 12px 14px;min-height:150px;background:var(--bg);position:relative}
+.step b{display:block;font:600 16px Inter,sans-serif}
+.step span{display:block;margin-top:8px;font:400 13px/1.45 Inter,sans-serif;color:var(--muted)}
 .step i{position:absolute;top:10px;right:10px;width:8px;height:8px;border-radius:50%}
-.term{margin-top:12px;font:500 12.5px/1.6 "JetBrains Mono",monospace;color:var(--muted);border-top:1px dashed var(--line);padding-top:10px}
-.term .p{color:var(--accent)} .term .ok{color:var(--ok)} .term .bad{color:var(--bad)} .term .rv{color:var(--review)}
 
 /* stats strip */
 .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;padding:18px;height:100%}
@@ -99,7 +97,7 @@ const FOX = `<svg class="fox" viewBox="0 0 64 64" aria-hidden="true">
   <circle cx="25" cy="34" r="2.6" fill="#16191d"/><circle cx="39" cy="34" r="2.6" fill="#16191d"/>
   <path d="M29 43 L35 43 L32 46.5 Z" fill="#16191d"/></svg>`;
 
-// Small deterministic drawings for projects without a screenshot.
+// Deterministic drawings for the project cards.
 function earPlot(){
   const W=600,H=200,n=300; let d='';
   for(let i=0;i<=n;i++){const t=i/n;let v=.30+.015*Math.sin(t*60)+.01*Math.sin(t*23);
@@ -226,13 +224,12 @@ if (kind === 'banner') {
   </div>
   <div class="panel loop"><div class="k">how I work</div>
     <div class="steps">
-      <div class="step"><i style="background:var(--accent)"></i><b>Ask</b><span>what could be silently wrong?</span></div>
-      <div class="step"><i style="background:var(--review)"></i><b>Measure</b><span>audit real data at scale</span></div>
-      <div class="step"><i style="background:var(--ok)"></i><b>Build</b><span>tested, shipped tools</span></div>
-      <div class="step"><i style="background:var(--fox)"></i><b>Prove</b><span>controlled experiments</span></div>
+      <div class="step"><i style="background:var(--accent)"></i><b>Ask</b><span>What could be silently wrong in the model or the data?</span></div>
+      <div class="step"><i style="background:var(--review)"></i><b>Measure</b><span>Audit real data and baselines before trusting a number.</span></div>
+      <div class="step"><i style="background:var(--ok)"></i><b>Build</b><span>Ship tested tools that other people can run.</span></div>
+      <div class="step"><i style="background:var(--fox)"></i><b>Prove</b><span>Controlled experiments, with the caveats stated.</span></div>
     </div>
-    <div class="term"><span class="p">$</span> trajlint check lerobot/svla_so100_stacking<br>
-      56 episodes &nbsp;<span class="ok">● 51 clean</span> &nbsp;<span class="rv">● 1 needs a look</span> &nbsp;<span class="bad">● 4 broken</span></div>
+
   </div></div>`;
 } else if (kind === 'stats') {
   const ok = cssv('--ok'), rv = cssv('--review'), bad = cssv('--bad');

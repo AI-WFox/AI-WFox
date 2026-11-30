@@ -6,7 +6,7 @@ const src = 'file://' + path.join(__dirname, 'cards.html');
 const out = path.join(__dirname, '..');
 const OUT = process.env.OUT || out;
 const IDS = ['trajlint', 'ai-invoice-extractor', 'remotectrl-public', 'waste-sorter', 'drowsiness-detection', 'student-matching'];
-const SIZE = { banner: [1280, 360], stats: [1280, 190], card: [640, 360], repo: [1280, 360] };
+const SIZE = { banner: [1280, 360], card: [640, 360], repo: [1280, 360] };
 
 (async () => {
   const browser = await chromium.launch();
@@ -22,7 +22,7 @@ const SIZE = { banner: [1280, 360], stats: [1280, 190], card: [640, 360], repo: 
   };
   for (const theme of ['light', 'dark']) {
     await shot('banner', theme, `banner-${theme}.png`);
-    await shot('stats', theme, `stats-${theme}.png`);
+    
     for (const id of IDS) await shot('card', theme, `card-${id}-${theme}.png`, id);
     if (process.env.REPO_BANNERS) for (const id of IDS.slice(1)) await shot('repo', theme, `repo-${id}-${theme}.png`, id);
   }
