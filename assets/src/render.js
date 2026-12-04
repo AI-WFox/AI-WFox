@@ -5,7 +5,7 @@ const { chromium } = require('playwright');
 const src = 'file://' + path.join(__dirname, 'cards.html');
 const out = path.join(__dirname, '..');
 const OUT = process.env.OUT || out;
-const IDS = ['trajlint', 'ai-invoice-extractor', 'remotectrl-public', 'waste-sorter', 'drowsiness-detection', 'student-matching'];
+const IDS = ['ai-invoice-extractor', 'remotectrl-public', 'waste-sorter', 'drowsiness-detection', 'student-matching'];
 const SIZE = { banner: [1280, 360], card: [640, 360], repo: [1280, 360] };
 
 (async () => {

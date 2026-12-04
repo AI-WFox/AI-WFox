@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <title>profile images</title>
 <!-- Source for assets/*.png. Rendered by render.js.
-     URL params: theme=light|dark, kind=banner|stats|card|repo, id=<project id> -->
+     URL params: theme=light|dark, kind=banner|card|repo, id=<project id> -->
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap">
 <style>
 :root{
@@ -85,7 +85,7 @@ const q = new URLSearchParams(location.search);
 const theme = q.get('theme') || 'light', kind = q.get('kind') || 'banner', id = q.get('id');
 document.documentElement.dataset.theme = theme;
 const dark = theme === 'dark';
-const SIZE = {banner:[1280,360], stats:[1280,190], card:[640,360], repo:[1280,360]}[kind];
+const SIZE = {banner:[1280,360], card:[640,360], repo:[1280,360]}[kind];
 document.documentElement.style.setProperty('--w', SIZE[0]+'px');
 document.documentElement.style.setProperty('--h', SIZE[1]+'px');
 const cssv = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
@@ -154,20 +154,6 @@ const T=(x,y,s,o={})=>`<text x="${x}" y="${y}" font-family="${o.f||'JetBrains Mo
 const R=(x,y,w,h,o={})=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${o.r??8}" fill="${o.f||'var(--surface)'}" stroke="${o.s||'var(--line)'}" stroke-width="${o.sw||1.5}" ${o.d?'stroke-dasharray="'+o.d+'"':''}/>`;
 const A=(x1,y1,x2,y2,c='var(--muted)',d='')=>{const a=Math.atan2(y2-y1,x2-x1),hx=x2-7*Math.cos(a),hy=y2-7*Math.sin(a);
   return `<line x1="${x1}" y1="${y1}" x2="${hx}" y2="${hy}" stroke="${c}" stroke-width="1.5" ${d?'stroke-dasharray="'+d+'"':''}/><path d="M${x2} ${y2} L${hx-4*Math.sin(a)} ${hy+4*Math.cos(a)} L${hx+4*Math.sin(a)} ${hy-4*Math.cos(a)} Z" fill="${c}"/>`;};
-function trajViz(){
-  const W=600,H=200; let s=`<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid meet">`;
-  const rows=[['ep 37','likely broken','bad','dead',[.1,.9]],['ep 12','needs a look','review','frozen',[.42,.62]],['ep 05','clean','ok','',null]];
-  rows.forEach(([ep,lab,k,kind,f],r)=>{const y0=14+r*62,h=50,x0=70,w=420;
-    s+=T(8,y0+22,ep,{c:'var(--ink)',s:12})+T(8,y0+38,kind||'ok',{s:10});
-    if(f) s+=`<rect x="${x0+f[0]*w}" y="${y0}" width="${(f[1]-f[0])*w}" height="${h}" fill="var(--${k})" opacity=".14"/>`;
-    for(let j=0;j<3;j++){let d='';for(let i=0;i<=120;i++){let t=i/120,ti=t;
-      if(f&&kind==='frozen'&&t>f[0]&&t<f[1])ti=f[0]; if(f&&kind==='dead'&&t>f[0]&&t<f[1])ti=f[0];
-      const v=.5+.28*Math.sin((1.3+j*.5+r)*ti*6.28+j*1.7+r)+.1*Math.sin((3.1+j)*ti*6.28+j);
-      d+=(i?'L':'M')+(x0+t*w).toFixed(1)+' '+(y0+h-v*h).toFixed(1)+' ';}
-      s+=`<path d="${d}" fill="none" stroke="var(--accent)" stroke-width="1.5" opacity="${.4+j*.25}"/>`;}
-    s+=`<rect x="502" y="${y0+15}" width="94" height="20" rx="10" fill="var(--${k}-bg)" stroke="var(--${k})"/>`+T(549,y0+29,lab,{a:'middle',s:10.5,c:`var(--${k})`,f:'Inter',w:600});});
-  return s+'</svg>';
-}
 function invoiceViz(){
   const W=600,H=200; let s=`<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid meet">`;
   // document
@@ -201,8 +187,6 @@ function remoteViz(){
 }
 const img = (src, ui) => `<img src="${src}"${ui ? ' class="ui"' : ''}>`;
 const P = {
-  trajlint:{name:'traj<span class="dim">lint</span>', what:'Finds broken episodes in robot-learning datasets before you train on them.',
-    chips:['Python','LeRobot','Hugging Face Hub','CI'], badge:['open source','ok'], viz:trajViz},
   'ai-invoice-extractor':{name:'ai-invoice-<span class="dim">extractor</span>', what:'Invoices and phone scans to structured data, with rule checks, a review queue and a silent-error eval.',
     chips:['Claude API','Pydantic','Streamlit'], badge:['document AI','review'], viz:invoiceViz},
   'remotectrl-public':{name:'remote<span class="dim">ctrl</span>', what:'Consent-first LAN remote control: web dashboard, FastAPI gateway, Windows desktop agent.',
@@ -231,14 +215,6 @@ if (kind === 'banner') {
     </div>
 
   </div></div>`;
-} else if (kind === 'stats') {
-  const ok = cssv('--ok'), rv = cssv('--review'), bad = cssv('--bad');
-  root.innerHTML = `<div class="stats">
-   <div class="panel tile"><div class="k">episodes checked</div><div class="v">127,678</div><p>across 256 public LeRobot datasets on the health board</p></div>
-   <div class="panel tile"><div class="k">datasets with broken episodes</div><div class="v">11 <small>of 256</small></div><p>bad merges, dead recordings, frozen sensors</p></div>
-   <div class="panel tile"><div class="k">PushT success, 3 seeds</div><div class="v">28.3% <small>→</small> 35.3%</div><p>corrupted vs. filtered training data (p ≈ 0.07, a trend)</p></div>
-   <div class="panel tile"><div class="k">checks</div><div class="v">20</div><p>states, actions, timestamps and video, thresholds per dataset</p></div>
-  </div>`;
 } else {
   const p = P[id], col = cssv('--' + p.badge[1]);
   const body = `<div class="chips">${p.chips.map(c => `<span class="chip">${c}</span>`).join('')}</div>`;
