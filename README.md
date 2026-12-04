@@ -59,20 +59,20 @@ Evaluation methodology for cost-aware routing between models.
 <td width="50%"><a href="https://github.com/AI-WFox/ai-invoice-extractor"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-ai-invoice-extractor-dark.png"><img alt="ai-invoice-extractor: invoices to structured data with checks and a review queue" src="assets/card-ai-invoice-extractor-light.png" width="100%"></picture></a></td>
 <td width="50%"><a href="https://github.com/AI-WFox/remotectrl-public"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-remotectrl-public-dark.png"><img alt="remotectrl: consent-first LAN remote-control platform" src="assets/card-remotectrl-public-light.png" width="100%"></picture></a></td>
 </tr>
-<tr>
-<td><a href="https://github.com/AI-WFox/waste-sorter"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-waste-sorter-dark.png"><img alt="waste-sorter: camera-based waste sorting bin" src="assets/card-waste-sorter-light.png" width="100%"></picture></a></td>
-<td><a href="https://github.com/AI-WFox/drowsiness-detection"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-drowsiness-detection-dark.png"><img alt="Drowsiness detection from facial landmarks" src="assets/card-drowsiness-detection-light.png" width="100%"></picture></a></td>
-</tr>
-<tr>
-<td><a href="https://github.com/AI-WFox/student-matching"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-student-matching-dark.png"><img alt="Student matching with sentence embeddings" src="assets/card-student-matching-light.png" width="100%"></picture></a></td>
-<td valign="middle">
-
-**[Mummy_Maze](https://github.com/AI-WFox/Mummy_Maze)**<br>
-A maze game in C++23 and SDL3 with an FSM + BFS monster AI and undo/redo.
-
-</td>
-</tr>
 </table>
+
+<details>
+<summary><b>Earlier projects</b></summary>
+<br>
+
+| Project | What it is |
+| --- | --- |
+| [waste-sorter](https://github.com/AI-WFox/waste-sorter) | 7-class waste classifier (VGG16) driving an ESP32 sorting bin; high-school science fair, 2023 |
+| [drowsiness-detection](https://github.com/AI-WFox/drowsiness-detection) | Real-time drowsiness alert from facial landmarks and the eye aspect ratio |
+| [student-matching](https://github.com/AI-WFox/student-matching) | Study-partner matching with hard filters and sentence-embedding similarity |
+| [Mummy_Maze](https://github.com/AI-WFox/Mummy_Maze) | Maze game in C++23 and SDL3 with an FSM + BFS monster AI and undo/redo |
+
+</details>
 
 ## Toolbox
 

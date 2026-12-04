@@ -23,7 +23,7 @@ const SIZE = { banner: [1280, 360], card: [640, 360], repo: [1280, 360] };
   for (const theme of ['light', 'dark']) {
     await shot('banner', theme, `banner-${theme}.png`);
     
-    for (const id of IDS) await shot('card', theme, `card-${id}-${theme}.png`, id);
+    for (const id of IDS.slice(0, 2)) await shot('card', theme, `card-${id}-${theme}.png`, id);
     if (process.env.REPO_BANNERS) for (const id of IDS.slice(1)) await shot('repo', theme, `repo-${id}-${theme}.png`, id);
   }
   await browser.close();
