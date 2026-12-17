@@ -1,7 +1,7 @@
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.png">
-    <img alt="Tam K. Pham (White Fox): I study why robot policies fail and build tools that make generalist robots reliable" src="assets/banner-light.png" width="100%">
+    <img alt="Tam K. Pham (White Fox): Embodied AI, robots that see, understand and act in the physical world" src="assets/banner-light.png" width="100%">
   </picture>
 </p>
 
@@ -11,17 +11,18 @@
   <a href="https://www.hcmus.edu.vn/"><img alt="HCMUS" src="https://img.shields.io/badge/HCMUS-Information%20Technology-5d6670"></a>
 </p>
 
-Second-year IT student at **University of Science, VNU-HCM (HCMUS)**, working on **embodied AI**. Robots are starting to run on large learned policies, and the question I care about is the one that decides whether they leave the lab: *when a robot policy fails, where was the failure decided, and what would have prevented it?*
+Second-year IT student at **University of Science, VNU-HCM (HCMUS)**, working on **embodied AI**: learning systems that perceive, reason and act in the physical world. I am interested in what it takes for robots to go from impressive demos to machines people can rely on.
+
+## Interests
+
+- **Robot learning and foundation models for robots**: vision-language-action (VLA) models, imitation and reinforcement learning for manipulation.
+- **Generalist and humanoid robots**: one policy across many tasks, scenes and bodies.
+- **World models**: learned simulators for training, testing and planning.
+- **Reliable robots**: evaluation, failure analysis and robustness beyond average success rates.
 
 ## Now
 
-**Reliability of vision-language-action (VLA) robot policies.** I am building infrastructure to replay robot rollouts exactly and study, at the level of individual decisions, where success or failure is decided. Experiments run on open VLA models in simulated manipulation benchmarks. Work in progress; code and results will be released with the preprint.
-
-## Where I am heading
-
-- **Generalist and humanoid robots**: policies that handle many tasks and bodies, and the tooling needed to trust them outside the lab.
-- **World models**: learned simulators as a place to test, stress and improve robot policies before they touch real hardware.
-- **Reliability as engineering**: measuring and repairing rare failures instead of reporting average success rates.
+Research on robot learning with VLA models in simulation. Work in progress; code will be released with the preprint.
 
 ## Earlier research
 
