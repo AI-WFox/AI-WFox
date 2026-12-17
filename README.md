@@ -1,7 +1,7 @@
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.png">
-    <img alt="Tam K. Pham (White Fox): I build and evaluate ML systems, from research question to working software" src="assets/banner-light.png" width="100%">
+    <img alt="Tam K. Pham (White Fox): I study why robot policies fail and build tools that make generalist robots reliable" src="assets/banner-light.png" width="100%">
   </picture>
 </p>
 
@@ -11,15 +11,21 @@
   <a href="https://www.hcmus.edu.vn/"><img alt="HCMUS" src="https://img.shields.io/badge/HCMUS-Information%20Technology-5d6670"></a>
 </p>
 
-Second-year IT student at **University of Science, VNU-HCM (HCMUS)**. I take technical problems from the research question to working software, and I keep coming back to one question: *how do we know a model or a dataset is silently wrong before anyone relies on it?*
+Second-year IT student at **University of Science, VNU-HCM (HCMUS)**, working on **embodied AI**. Robots are starting to run on large learned policies, and the question I care about is the one that decides whether they leave the lab: *when a robot policy fails, where was the failure decided, and what would have prevented it?*
 
 ## Now
 
-Research on the reliability of robot-learning policies: estimating how often a policy fails when failures are rare. Work in progress; code and results will be released with the preprint.
+**Reliability of vision-language-action (VLA) robot policies.** I am building infrastructure to replay robot rollouts exactly and study, at the level of individual decisions, where success or failure is decided. Experiments run on open VLA models in simulated manipulation benchmarks. Work in progress; code and results will be released with the preprint.
 
-## Research
+## Where I am heading
 
-Several manuscripts are currently under review, so I describe them by area only.
+- **Generalist and humanoid robots**: policies that handle many tasks and bodies, and the tooling needed to trust them outside the lab.
+- **World models**: learned simulators as a place to test, stress and improve robot policies before they touch real hardware.
+- **Reliability as engineering**: measuring and repairing rare failures instead of reporting average success rates.
+
+## Earlier research
+
+Before moving to embodied AI I worked on several machine-learning projects; the manuscripts are under review, so I describe them by area only.
 
 <table>
 <tr>
@@ -78,6 +84,7 @@ Evaluation methodology for cost-aware routing between models.
 
 | | |
 | --- | --- |
+| **Robot learning** | LeRobot · MuJoCo · robosuite · robomimic · LIBERO |
 | **ML and data** | Python · PyTorch · Hugging Face · scikit-learn · OpenCV · pandas |
 | **Building** | FastAPI · React · Streamlit · C++ · SQLite |
 | **Shipping** | Git · GitHub Actions · pytest · Docker · LaTeX |
