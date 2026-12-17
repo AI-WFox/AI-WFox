@@ -1,7 +1,7 @@
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.png">
-    <img alt="Tam K. Pham (White Fox): Embodied AI, building the brains of robots, the models that perceive, reason and decide" src="assets/banner-light.png" width="100%">
+    <img alt="Tam K. Pham (White Fox): I build the software brains of robots, models that read a scene and decide what to do" src="assets/banner-light.png" width="100%">
   </picture>
 </p>
 
@@ -11,22 +11,22 @@
   <a href="https://www.hcmus.edu.vn/"><img alt="HCMUS" src="https://img.shields.io/badge/HCMUS-Information%20Technology-5d6670"></a>
 </p>
 
-Second-year IT student at **University of Science, VNU-HCM (HCMUS)**, working on **embodied AI** from the software side: the learned "brain" of a robot, the models that perceive, reason and decide what to do. I am interested in what it takes for these models to go from impressive demos to behaviour people can rely on.
+I'm a second-year IT student at the University of Science, VNU-HCM (HCMUS). I work on embodied AI from the software side: the models that let a robot make sense of what it sees and decide what to do next. Robot policies often look great in demo videos and then fail when the scene changes a little. I want to understand why, and to fix it.
 
 ## Interests
 
-- **Robot learning and robot foundation models**: vision-language-action (VLA) models, imitation and reinforcement learning.
-- **Generalist robot intelligence**: one model across many tasks, scenes and embodiments, including humanoids.
-- **World models**: learned simulators that let a robot brain predict, plan and be tested.
-- **Reliable robot learning**: evaluation, failure analysis and robustness beyond average success rates.
+- Vision-language-action (VLA) models and other robot foundation models, trained with imitation and reinforcement learning
+- Generalist policies that carry over to new tasks, scenes and robot bodies, humanoids included
+- World models: learned simulators that a robot can plan with and that we can test robots in
+- Evaluating and debugging robot policies, especially the rare failures that an average success rate hides
 
 ## Now
 
-Research on robot learning with VLA models in simulation. Work in progress; code will be released with the preprint.
+I'm doing research on VLA models for robot manipulation in simulation. Code will come out with the preprint.
 
 ## Earlier research
 
-Before moving to embodied AI I worked on several machine-learning projects; the manuscripts are under review, so I describe them by area only.
+Before embodied AI I worked on other machine-learning problems. Those papers are under review, so I only list the areas.
 
 <table>
 <tr>
@@ -52,7 +52,7 @@ Benchmark design and data leakage in protein fitness prediction.
 </td>
 <td valign="top">
 
-**Vision–language models**<br>
+**Vision-language models**<br>
 Evaluation methodology for cost-aware routing between models.
 
 </td>
