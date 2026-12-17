@@ -1,7 +1,7 @@
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.png">
-    <img alt="Tam K. Pham (White Fox): Embodied AI, robots that see, understand and act in the physical world" src="assets/banner-light.png" width="100%">
+    <img alt="Tam K. Pham (White Fox): Embodied AI, building the brains of robots, the models that perceive, reason and decide" src="assets/banner-light.png" width="100%">
   </picture>
 </p>
 
@@ -11,14 +11,14 @@
   <a href="https://www.hcmus.edu.vn/"><img alt="HCMUS" src="https://img.shields.io/badge/HCMUS-Information%20Technology-5d6670"></a>
 </p>
 
-Second-year IT student at **University of Science, VNU-HCM (HCMUS)**, working on **embodied AI**: learning systems that perceive, reason and act in the physical world. I am interested in what it takes for robots to go from impressive demos to machines people can rely on.
+Second-year IT student at **University of Science, VNU-HCM (HCMUS)**, working on **embodied AI** from the software side: the learned "brain" of a robot, the models that perceive, reason and decide what to do. I am interested in what it takes for these models to go from impressive demos to behaviour people can rely on.
 
 ## Interests
 
-- **Robot learning and foundation models for robots**: vision-language-action (VLA) models, imitation and reinforcement learning for manipulation.
-- **Generalist and humanoid robots**: one policy across many tasks, scenes and bodies.
-- **World models**: learned simulators for training, testing and planning.
-- **Reliable robots**: evaluation, failure analysis and robustness beyond average success rates.
+- **Robot learning and robot foundation models**: vision-language-action (VLA) models, imitation and reinforcement learning.
+- **Generalist robot intelligence**: one model across many tasks, scenes and embodiments, including humanoids.
+- **World models**: learned simulators that let a robot brain predict, plan and be tested.
+- **Reliable robot learning**: evaluation, failure analysis and robustness beyond average success rates.
 
 ## Now
 
